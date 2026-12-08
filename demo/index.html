@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoCollect – Turn Your Plastic Waste into Value</title>
+<style>
+/* ===== 1. DESIGN TOKENS: colours live here so light/dark themes are easy ===== */
+:root{--forest:#14532d;--fresh:#22c55e;--bg:#f3faf5;--card:#fff;--text:#10261a;--muted:#48604f;--line:#d8eadd;--soft:#e4f6e9;--warn:#b45309;--bad:#b91c1c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--forest:#4ade80;--fresh:#22c55e;--bg:#0c1a12;--card:#13271b;--text:#e6f4ea;--muted:#9db8a6;--line:#25402e;--soft:#183324;--warn:#fbbf24;--bad:#f87171}}
+:root[data-theme="dark"]{color-scheme:dark;--forest:#4ade80;--fresh:#22c55e;--bg:#0c1a12;--card:#13271b;--text:#e6f4ea;--muted:#9db8a6;--line:#25402e;--soft:#183324;--warn:#fbbf24;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em;color:var(--forest)}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)}h2{font-size:1.9rem}h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--forest)}
+:focus-visible{outline:3px solid var(--fresh);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section.page{display:none;padding:40px 0 60px}section.page.active{display:block}
+.band{padding:36px 0}
+
+/* ===== 2. NAVIGATION ===== */
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0}
+.logo{font-weight:800;font-size:1.3rem;color:var(--forest);text-decoration:none;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo span{background:var(--fresh);color:#fff;border-radius:10px;padding:2px 8px}
+nav a.nl{text-decoration:none;color:var(--text);padding:6px 12px;border-radius:99px;font-weight:600;font-size:.95rem}
+nav a.nl:hover,nav a.nl.on{background:var(--soft);color:var(--forest)}
+
+/* ===== 3. BUTTONS, CARDS, FORMS ===== */
+.btn{display:inline-block;border:0;border-radius:99px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;background:var(--fresh);color:#06240f;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(34,197,94,.35)}
+.btn.alt{background:transparent;border:2px solid var(--forest);color:var(--forest)}
+.btn.sm{padding:6px 14px;font-size:.85rem}.btn.danger{background:transparent;border:2px solid var(--bad);color:var(--bad)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(20,83,45,.07)}
+.stat b{display:block;font-size:2rem;color:var(--forest);font-family:Georgia,serif}
+.ico{font-size:1.8rem}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:var(--text)}
+.msg{margin-top:12px;padding:10px 14px;border-radius:12px;display:none;font-weight:600}
+.msg.ok{display:block;background:var(--soft);color:var(--forest)}.msg.err{display:block;background:#fee2e2;color:#991b1b}
+.demo{display:inline-block;background:#fef3c7;color:#92400e;border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:.92rem}th{color:var(--forest)}
+.tag{border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.Pending{background:#fef3c7;color:#92400e}.Accepted{background:#dbeafe;color:#1e40af}.Collected{background:#dcfce7;color:#166534}
+.two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.hero{display:grid;gap:30px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.hero svg{width:100%;max-width:420px;margin:auto;display:block}
+.float{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}.btn{transition:none}}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--forest);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:700;display:none;z-index:40}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="#home"><span>♻</span>EcoCollect</a>
+  <a class="nl" href="#home">Home</a><a class="nl" href="#about">About</a><a class="nl" href="#how">How It Works</a><a class="nl" href="#contact">Contact</a>
+  <a class="nl" href="#login" id="loginLink">Login</a>
+</nav></div></header>
+
+<main class="wrap">
+
+<!-- ===== HOME ===== -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <div>
+      <span class="demo">College demo project</span>
+      <h1>Turn Your Plastic Waste into Value.</h1>
+      <p>EcoCollect connects households with local plastic waste collectors. Book a pickup, see your estimated reward and help plastic reach recycling instead of landfill.</p>
+      <a class="btn" href="#customer">Book a Pickup</a> <a class="btn alt" href="#how">See how it works</a>
+    </div>
+    <svg class="float" viewBox="0 0 300 260" role="img" aria-label="Plastic bottle inside a recycling loop">
+      <circle cx="150" cy="130" r="112" fill="var(--soft)"/>
+      <g fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round"><path d="M70 120a80 80 0 0 1 130-52"/><path d="M230 140a80 80 0 0 1-130 52"/></g>
+      <path d="M190 52l22 22-30 6zM110 208l-22-22 30-6z" fill="#22c55e"/>
+      <rect x="132" y="82" width="36" height="14" rx="4" fill="#14532d"/><path d="M136 96h28v14c14 8 20 20 20 36v36a10 10 0 0 1-10 10h-48a10 10 0 0 1-10-10v-36c0-16 6-28 20-36z" fill="#fff" stroke="#14532d" stroke-width="5"/>
+      <rect x="120" y="140" width="60" height="26" fill="#22c55e" opacity=".85"/>
+    </svg>
+  </div>
+
+  <div class="band"><h2>Why recycle plastic?</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">🌊</div><h3>Cleaner land and water</h3><p>Plastic that is collected does not end up in drains, rivers or streets.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Saves energy</h3><p>Making products from recycled plastic generally needs less energy than making new plastic.</p></div>
+      <div class="card"><div class="ico">💰</div><h3>Earns a reward</h3><p>Households receive an estimated reward for clean, sorted plastic (demo rates only).</p></div>
+    </div></div>
+
+  <div class="band"><h2>How it works</h2>
+    <div class="grid" id="homeSteps"></div></div>
+
+  <div class="band"><h2>Impact so far <span class="demo">Demo figures</span></h2>
+    <div class="grid">
+      <div class="card stat"><b>12,400 kg</b>plastic collected (sample)</div>
+      <div class="card stat"><b>850</b>households joined (sample)</div>
+      <div class="card stat"><b>36</b>collectors on the platform (sample)</div>
+      <div class="card stat"><b>5,100 kg</b>CO₂ avoided (sample)</div>
+    </div></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="page" data-page="about">
+  <h1>About EcoCollect</h1>
+  <div class="two">
+    <div class="card"><h3>The problem</h3><p>Large amounts of plastic bottles, containers and packaging are thrown away with ordinary rubbish. Much of it is recyclable but is never collected separately.</p></div>
+    <div class="card"><h3>Why recycling matters</h3><p>Recycling keeps plastic out of landfills and waterways, reduces the need for new raw material and creates work for collectors and recyclers.</p></div>
+    <div class="card"><h3>Our purpose</h3><p>EcoCollect makes separate plastic collection easy: households request a pickup, collectors respond and an admin watches the whole process.</p></div>
+    <div class="card"><h3>Who is connected</h3><p>Customers hand over sorted plastic, collectors pick it up and weigh it, and recycling centers (not integrated in this demo) would receive it for processing.</p></div>
+  </div>
+</section>
+
+<!-- ===== HOW ===== -->
+<section class="page" data-page="how">
+  <h1>How It Works</h1><div class="grid" id="howSteps"></div>
+  <p style="margin-top:20px"><a class="btn" href="#customer">Book a Pickup</a></p>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="page" data-page="contact">
+  <h1>Contact</h1>
+  <div class="two">
+    <form class="card" id="contactForm" novalidate>
+      <label for="cName">Name</label><input id="cName" autocomplete="name">
+      <label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email">
+      <label for="cMsg">Message</label><textarea id="cMsg" rows="4"></textarea>
+      <p style="margin-top:14px"><button class="btn" type="submit">Send message</button></p>
+      <div class="msg" id="contactMsg"></div>
+    </form>
+    <div class="card"><h3>Demo contact details</h3><p><span class="demo">Placeholder</span></p><p>Email: hello@ecocollect.example<br>Phone: 000-000-0000<br>Office: Demo Campus, Sample City</p><p>Messages are not sent anywhere in this demo.</p></div>
+  </div>
+</section>
+
+<!-- ===== LOGIN ===== -->
+<section class="page" data-page="login">
+  <h1>Login or register</h1>
+  <form class="card" id="loginForm" style="max-width:480px" novalidate>
+    <p><span class="demo">Demo only</span> Passwords are saved as plain text in this browser, so never use a real password. Demo logins: collector / <b>collect123</b>, admin / <b>admin123</b>, sample customer phone 9000000001 / <b>demo123</b>.</p>
+    <label for="role">I am a</label>
+    <select id="role"><option value="customer">Customer (household)</option><option value="collector">Collector</option><option value="admin">Admin</option></select>
+    <div id="custFields">
+      <label for="mode">I want to</label>
+      <select id="mode"><option value="login">Log in</option><option value="register">Create an account</option></select>
+      <label for="lPhone">Phone (10 digits)</label><input id="lPhone" inputmode="numeric">
+      <div id="regFields" style="display:none">
+        <label for="lName">Full name</label><input id="lName">
+        <label for="lAddr">Pickup address</label><input id="lAddr">
+      </div>
+    </div>
+    <label for="lPass">Password</label><input id="lPass" type="password" autocomplete="off" placeholder="At least 6 characters for new accounts">
+    <p style="margin-top:14px"><button class="btn" type="submit">Continue</button></p>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</section>
+
+<!-- ===== CUSTOMER ===== -->
+<section class="page" data-page="customer">
+  <h1>Customer dashboard</h1>
+  <div class="two">
+    <div class="card"><h3>My profile</h3><div id="profile"></div></div>
+    <form class="card" id="pickupForm" novalidate>
+      <h3>Book a plastic pickup</h3>
+      <label for="pName">Customer name</label><input id="pName">
+      <label for="pPhone">Phone number</label><input id="pPhone" inputmode="numeric">
+      <label for="pAddr">Pickup address</label><input id="pAddr">
+      <label for="pType">Plastic type</label>
+      <select id="pType"><option value="">Choose a type</option><option>PET bottles</option><option>HDPE containers</option><option>Plastic packaging</option><option>Mixed recyclable plastic</option></select>
+      <label for="pQty">Estimated quantity (kg)</label><input id="pQty" type="number" min="0.1" step="0.1">
+      <label for="pDate">Preferred pickup date</label><input id="pDate" type="date">
+      <p style="margin-top:14px"><button class="btn" type="submit">Submit request</button></p>
+      <div class="msg" id="pickupMsg"></div>
+    </form>
+  </div>
+  <h2 style="margin-top:30px">My pickup history</h2>
+  <div class="card tw" id="history"></div>
+</section>
+
+<!-- ===== COLLECTOR ===== -->
+<section class="page" data-page="collector">
+  <h1>Collector dashboard</h1>
+  <p><span class="demo">Sample rates</span> <span id="rateInfo"></span></p>
+  <h2>Available requests</h2><div class="card tw" id="available"></div>
+  <h2 style="margin-top:30px">My accepted pickups</h2><div class="card tw" id="accepted"></div>
+  <h2 style="margin-top:30px">Completed pickups</h2><div class="card tw" id="completed"></div>
+</section>
+
+<!-- ===== ADMIN ===== -->
+<section class="page" data-page="admin">
+  <h1>Admin dashboard</h1>
+  <div class="grid" id="adminStats"></div>
+  <h2 style="margin-top:30px">All pickup requests</h2><div class="card tw" id="adminTable"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">EcoCollect is a demo project. All data, rewards and statistics are samples stored in this browser only. No real payments, GPS or authentication.
+<button class="btn danger sm" id="resetBtn" type="button">Reset demo data</button> <button class="btn alt sm" id="logoutBtn" type="button">Log out</button></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===================================================================
+   EcoCollect – script (vanilla JavaScript)
+   1) DATA: sample data + saving to localStorage
+   2) HELPERS: small reusable functions
+   3) ROUTER: shows one "page" section based on the URL #hash
+   4) RENDER: builds tables/cards from the data
+   5) FORMS & BUTTONS: validation and actions
+   =================================================================== */
+
+/* ---------- 1) DATA ---------- */
+var STORE_KEY = "ecocollect_demo_v2"; // v2: customers now have passwords
+var SESSION_KEY = "ecocollect_session_v1";
+var STAFF_PASSWORDS = { collector: "collect123", admin: "admin123" }; // demo passwords, visible to anyone who views this code
+var RATES = { "PET bottles": 12, "HDPE containers": 15, "Plastic packaging": 6, "Mixed recyclable plastic": 5 }; // sample ₹ per kg
+var STEPS = [
+  ["📝", "Book", "Enter your plastic type, weight and pickup date."],
+  ["🚚", "Collector accepts", "A nearby collector accepts your request."],
+  ["⚖️", "Weigh and collect", "The collector weighs the plastic and marks it collected."],
+  ["🎁", "Get your reward", "See your estimated reward (demo only)."]
+];
+
+function sampleData() {
+  var d = new Date(); d.setDate(d.getDate() + 2);
+  var soon = d.toISOString().slice(0, 10);
+  return {
+    customers: [
+      { id: "c1", name: "Anita Rao", phone: "9000000001", address: "12 Sample Street", password: "demo123" },
+      { id: "c2", name: "Ravi Kumar", phone: "9000000002", address: "34 Demo Colony", password: "demo123" },
+      { id: "c3", name: "Meera Nair", phone: "9000000003", address: "56 Example Nagar", password: "demo123" }
+    ],
+    requests: [
+      { id: "r1", customerId: "c1", name: "Anita Rao", phone: "9000000001", address: "12 Sample Street", type: "PET bottles", qty: 4, date: soon, status: "Pending", actual: null },
+      { id: "r2", customerId: "c2", name: "Ravi Kumar", phone: "9000000002", address: "34 Demo Colony", type: "HDPE containers", qty: 6, date: soon, status: "Accepted", actual: null },
+      { id: "r3", customerId: "c3", name: "Meera Nair", phone: "9000000003", address: "56 Example Nagar", type: "Plastic packaging", qty: 3, date: soon, status: "Collected", actual: 2.8 },
+      { id: "r4", customerId: "c1", name: "Anita Rao", phone: "9000000001", address: "12 Sample Street", type: "Mixed recyclable plastic", qty: 5, date: soon, status: "Collected", actual: 5.4 },
+      { id: "r5", customerId: "c2", name: "Ravi Kumar", phone: "9000000002", address: "34 Demo Colony", type: "PET bottles", qty: 2, date: soon, status: "Pending", actual: null }
+    ]
+  };
+}
+function loadData() {
+  try { var saved = JSON.parse(localStorage.getItem(STORE_KEY)); if (saved && saved.requests) return saved; } catch (e) {}
+  return sampleData();
+}
+function saveData() { try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) {} }
+function loadSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { return null; } }
+function saveSession() { try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) {} }
+var db = loadData();
+var session = loadSession(); // { role, customerId }
+saveData();
+
+/* ---------- 2) HELPERS ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function money(n) { return "₹" + n.toFixed(2); }
+function tag(status) { return '<span class="tag ' + status + '">' + status + "</span>"; }
+function toast(text) { var t = $("toast"); t.textContent = text; t.style.display = "block"; clearTimeout(toast.timer); toast.timer = setTimeout(function () { t.style.display = "none"; }, 2200); }
+function showMsg(id, text, ok) { var m = $(id); m.textContent = text; m.className = "msg " + (ok ? "ok" : "err"); }
+function table(headers, rows, emptyText) {
+  if (!rows.length) return "<p>" + emptyText + "</p>";
+  return "<table><thead><tr>" + headers.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+}
+function reward(r) { return (r.actual || 0) * RATES[r.type]; }
+
+/* ---------- 3) ROUTER ---------- */
+var PROTECTED = { customer: "customer", collector: "collector", admin: "admin" };
+function route() {
+  var page = location.hash.slice(1) || "home";
+  if (!document.querySelector('[data-page="' + page + '"]')) page = "home";
+  if (PROTECTED[page] && (!session || session.role !== PROTECTED[page])) { page = "login"; }
+  document.querySelectorAll("section.page").forEach(function (s) { s.classList.toggle("active", s.dataset.page === page); });
+  document.querySelectorAll("nav a.nl").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + page); });
+  $("loginLink").textContent = session ? "My dashboard" : "Login";
+  $("loginLink").setAttribute("href", session ? "#" + session.role : "#login");
+  $("logoutBtn").style.display = session ? "inline-block" : "none";
+  renderPage(page);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- 4) RENDER ---------- */
+function renderSteps(id) {
+  $(id).innerHTML = STEPS.map(function (s, i) { return '<div class="card"><div class="ico">' + s[0] + "</div><h3>" + (i + 1) + ". " + s[1] + "</h3><p>" + s[2] + "</p></div>"; }).join("");
+}
+function renderPage(page) {
+  if (page === "home") renderSteps("homeSteps");
+  if (page === "how") renderSteps("howSteps");
+  if (page === "customer") renderCustomer();
+  if (page === "collector") renderCollector();
+  if (page === "admin") renderAdmin();
+}
+function renderCustomer() {
+  var me = db.customers.filter(function (c) { return c.id === session.customerId; })[0];
+  if (!me) return;
+  $("profile").innerHTML = "<p><b>" + esc(me.name) + "</b><br>Phone: " + esc(me.phone) + "<br>Address: " + esc(me.address) + '</p><p><span class="demo">Demo account</span></p>';
+  if (!$("pName").value) { $("pName").value = me.name; $("pPhone").value = me.phone; $("pAddr").value = me.address; }
+  $("pDate").min = new Date().toISOString().slice(0, 10);
+  var mine = db.requests.filter(function (r) { return r.customerId === me.id; });
+  $("history").innerHTML = table(["Date", "Type", "Est. kg", "Status", "Reward (demo)"], mine.map(function (r) {
+    var rw = r.status === "Collected" ? money(reward(r)) + " (actual)" : money(r.qty * RATES[r.type]) + " (estimate)";
+    return "<tr><td>" + r.date + "</td><td>" + r.type + "</td><td>" + r.qty + "</td><td>" + tag(r.status) + "</td><td>" + rw + "</td></tr>";
+  }), "No requests yet. Book your first pickup above.");
+}
+function renderCollector() {
+  $("rateInfo").textContent = "Rates per kg: " + Object.keys(RATES).map(function (k) { return k + " ₹" + RATES[k]; }).join(", ") + ".";
+  var cols = ["Customer", "Address", "Type", "Est. kg", "Date"];
+  var pend = db.requests.filter(function (r) { return r.status === "Pending"; });
+  $("available").innerHTML = table(cols.concat("Action"), pend.map(function (r) {
+    return "<tr><td>" + esc(r.name) + "</td><td>" + esc(r.address) + "</td><td>" + r.type + "</td><td>" + r.qty + "</td><td>" + r.date + '</td><td><button class="btn sm" data-act="accept" data-id="' + r.id + '">Accept</button></td></tr>';
+  }), "No pending requests right now.");
+  var acc = db.requests.filter(function (r) { return r.status === "Accepted"; });
+  $("accepted").innerHTML = table(cols.concat("Actual kg", "Action"), acc.map(function (r) {
+    return "<tr><td>" + esc(r.name) + "</td><td>" + esc(r.address) + "</td><td>" + r.type + "</td><td>" + r.qty + "</td><td>" + r.date + '</td><td><input type="number" min="0.1" step="0.1" id="w_' + r.id + '" aria-label="Actual weight in kg" style="width:90px"></td><td><button class="btn sm" data-act="collect" data-id="' + r.id + '">Mark collected</button></td></tr>';
+  }), "No accepted pickups. Accept one above.");
+  var done = db.requests.filter(function (r) { return r.status === "Collected"; });
+  $("completed").innerHTML = table(["Customer", "Type", "Actual kg", "Reward (demo)"], done.map(function (r) {
+    return "<tr><td>" + esc(r.name) + "</td><td>" + r.type + "</td><td>" + r.actual + "</td><td>" + money(reward(r)) + "</td></tr>";
+  }), "Nothing collected yet.");
+}
+function renderAdmin() {
+  var total = db.requests.length;
+  var pending = db.requests.filter(function (r) { return r.status === "Pending"; }).length;
+  var done = db.requests.filter(function (r) { return r.status === "Collected"; });
+  var kg = done.reduce(function (sum, r) { return sum + (r.actual || 0); }, 0);
+  var stats = [["Registered customers", db.customers.length], ["Total requests", total], ["Pending requests", pending], ["Completed pickups", done.length], ["Plastic collected", kg.toFixed(1) + " kg"]];
+  $("adminStats").innerHTML = stats.map(function (s) { return '<div class="card stat"><b>' + s[1] + "</b>" + s[0] + "</div>"; }).join("");
+  $("adminTable").innerHTML = table(["Customer", "Type", "Est. kg", "Actual kg", "Date", "Status", "Change status"], db.requests.map(function (r) {
+    var opts = ["Pending", "Accepted", "Collected"].map(function (s) { return "<option" + (s === r.status ? " selected" : "") + ">" + s + "</option>"; }).join("");
+    return "<tr><td>" + esc(r.name) + "</td><td>" + r.type + "</td><td>" + r.qty + "</td><td>" + (r.actual == null ? "–" : r.actual) + "</td><td>" + r.date + "</td><td>" + tag(r.status) + '</td><td><select data-admin-status="' + r.id + '" aria-label="Status">' + opts + "</select></td></tr>";
+  }), "No requests yet.");
+}
+
+/* ---------- 5) FORMS AND BUTTONS ---------- */
+// Login / register
+// Show only the fields that the chosen role and mode need
+function updateLoginForm() {
+  $("custFields").style.display = $("role").value === "customer" ? "block" : "none";
+  $("regFields").style.display = $("mode").value === "register" ? "block" : "none";
+}
+$("role").addEventListener("change", updateLoginForm);
+$("mode").addEventListener("change", updateLoginForm);
+$("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var role = $("role").value, pass = $("lPass").value;
+  if (!pass) return showMsg("loginMsg", "Please enter your password.", false);
+  if (role === "customer") {
+    var phone = $("lPhone").value.trim();
+    if (!/^\d{10}$/.test(phone)) return showMsg("loginMsg", "Phone must be exactly 10 digits.", false);
+    var found = db.customers.filter(function (c) { return c.phone === phone; })[0];
+    if ($("mode").value === "register") {
+      var name = $("lName").value.trim(), addr = $("lAddr").value.trim();
+      if (!name || !addr) return showMsg("loginMsg", "Please enter your name and address.", false);
+      if (pass.length < 6) return showMsg("loginMsg", "Choose a password with at least 6 characters.", false);
+      if (found) return showMsg("loginMsg", "This phone number already has an account. Choose Log in.", false);
+      found = { id: "c" + Date.now(), name: name, phone: phone, address: addr, password: pass };
+      db.customers.push(found); saveData();
+    } else if (!found || found.password !== pass) {
+      return showMsg("loginMsg", "Wrong phone number or password.", false);
+    }
+    session = { role: "customer", customerId: found.id };
+  } else {
+    if (pass !== STAFF_PASSWORDS[role]) return showMsg("loginMsg", "Wrong password for " + role + ".", false);
+    session = { role: role };
+  }
+  $("lPass").value = "";
+  saveSession(); $("loginMsg").className = "msg"; toast("Logged in (demo)");
+  $("pName").value = ""; location.hash = "#" + role; route();
+});
+$("logoutBtn").addEventListener("click", function () { session = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) {} $("pName").value = ""; location.hash = "#home"; route(); toast("Logged out"); });
+
+// Book a pickup (with validation)
+$("pickupForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = $("pName").value.trim(), phone = $("pPhone").value.trim(), addr = $("pAddr").value.trim();
+  var type = $("pType").value, qty = parseFloat($("pQty").value), date = $("pDate").value;
+  var today = new Date().toISOString().slice(0, 10);
+  if (!name || !addr) return showMsg("pickupMsg", "Name and pickup address are required.", false);
+  if (!/^\d{10}$/.test(phone)) return showMsg("pickupMsg", "Phone must be exactly 10 digits.", false);
+  if (!type) return showMsg("pickupMsg", "Please choose a plastic type.", false);
+  if (!(qty > 0)) return showMsg("pickupMsg", "Enter an estimated quantity above 0 kg.", false);
+  if (!date || date < today) return showMsg("pickupMsg", "Choose a pickup date from today onwards.", false);
+  db.requests.unshift({ id: "r" + Date.now(), customerId: session.customerId, name: name, phone: phone, address: addr, type: type, qty: qty, date: date, status: "Pending", actual: null });
+  saveData(); $("pType").value = ""; $("pQty").value = ""; $("pDate").value = "";
+  showMsg("pickupMsg", "Request submitted. Estimated reward: " + money(qty * RATES[type]) + " (demo rate).", true);
+  renderCustomer();
+});
+
+// Collector buttons (one listener handles every button using data attributes)
+$("available").addEventListener("click", collectorClick);
+$("accepted").addEventListener("click", collectorClick);
+function collectorClick(e) {
+  var btn = e.target.closest("button[data-act]"); if (!btn) return;
+  var req = db.requests.filter(function (r) { return r.id === btn.dataset.id; })[0];
+  if (btn.dataset.act === "accept") { req.status = "Accepted"; toast("Request accepted"); }
+  if (btn.dataset.act === "collect") {
+    var w = parseFloat($("w_" + req.id).value);
+    if (!(w > 0)) return toast("Enter the actual weight in kg first");
+    req.status = "Collected"; req.actual = w; toast("Collected. Reward " + money(reward(req)) + " (demo)");
+  }
+  saveData(); renderCollector();
+}
+
+// Admin status change
+$("adminTable").addEventListener("change", function (e) {
+  var id = e.target.dataset.adminStatus; if (!id) return;
+  var req = db.requests.filter(function (r) { return r.id === id; })[0];
+  req.status = e.target.value;
+  if (req.status === "Collected" && !req.actual) req.actual = req.qty; // demo shortcut
+  if (req.status !== "Collected") req.actual = null;
+  saveData(); renderAdmin(); toast("Status updated");
+});
+
+// Contact form
+$("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!$("cName").value.trim() || !/^\S+@\S+\.\S+$/.test($("cEmail").value.trim()) || !$("cMsg").value.trim())
+    return showMsg("contactMsg", "Please fill in your name, a valid email and a message.", false);
+  showMsg("contactMsg", "Thanks! This is a demo, so your message was not actually sent.", true); this.reset();
+});
+
+// Reset demo data
+$("resetBtn").addEventListener("click", function () {
+  db = sampleData(); saveData(); toast("Demo data reset"); route();
+});
+
+route();
+</script>
+</body>
+</html>

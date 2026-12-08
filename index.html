@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%BB%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoCollect – Turn Your Plastic Waste into Value</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="#home"><span>♻</span>EcoCollect</a>
+  <a class="nl" href="#home">Home</a><a class="nl" href="#about">About</a><a class="nl" href="#how">How It Works</a><a class="nl" href="#contact">Contact</a>
+  <a class="nl" href="#login" id="loginLink">Login</a>
+</nav></div></header>
+
+<main class="wrap">
+
+<!-- ===== HOME ===== -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <div>
+      <span class="demo">College demo project</span>
+      <h1>Turn Your Plastic Waste into Value.</h1>
+      <p>EcoCollect connects households with local plastic waste collectors. Book a pickup, see your estimated reward and help plastic reach recycling instead of landfill.</p>
+      <a class="btn" href="#customer">Book a Pickup</a> <a class="btn alt" href="#how">See how it works</a>
+    </div>
+    <svg class="float" viewBox="0 0 300 260" role="img" aria-label="Plastic bottle inside a recycling loop">
+      <circle cx="150" cy="130" r="112" fill="var(--soft)"/>
+      <g fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round"><path d="M70 120a80 80 0 0 1 130-52"/><path d="M230 140a80 80 0 0 1-130 52"/></g>
+      <path d="M190 52l22 22-30 6zM110 208l-22-22 30-6z" fill="#22c55e"/>
+      <rect x="132" y="82" width="36" height="14" rx="4" fill="#14532d"/><path d="M136 96h28v14c14 8 20 20 20 36v36a10 10 0 0 1-10 10h-48a10 10 0 0 1-10-10v-36c0-16 6-28 20-36z" fill="#fff" stroke="#14532d" stroke-width="5"/>
+      <rect x="120" y="140" width="60" height="26" fill="#22c55e" opacity=".85"/>
+    </svg>
+  </div>
+
+  <div class="band"><h2>Why recycle plastic?</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">🌊</div><h3>Cleaner land and water</h3><p>Plastic that is collected does not end up in drains, rivers or streets.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Saves energy</h3><p>Making products from recycled plastic generally needs less energy than making new plastic.</p></div>
+      <div class="card"><div class="ico">💰</div><h3>Earns a reward</h3><p>Households receive an estimated reward for clean, sorted plastic (demo rates only).</p></div>
+    </div></div>
+
+  <div class="band"><h2>How it works</h2>
+    <div class="grid" id="homeSteps"></div></div>
+
+  <div class="band"><h2>Impact so far <span class="demo">Demo figures</span></h2>
+    <div class="grid">
+      <div class="card stat"><b>12,400 kg</b>plastic collected (sample)</div>
+      <div class="card stat"><b>850</b>households joined (sample)</div>
+      <div class="card stat"><b>36</b>collectors on the platform (sample)</div>
+      <div class="card stat"><b>5,100 kg</b>CO₂ avoided (sample)</div>
+    </div></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="page" data-page="about">
+  <h1>About EcoCollect</h1>
+  <div class="two">
+    <div class="card"><h3>The problem</h3><p>Large amounts of plastic bottles, containers and packaging are thrown away with ordinary rubbish. Much of it is recyclable but is never collected separately.</p></div>
+    <div class="card"><h3>Why recycling matters</h3><p>Recycling keeps plastic out of landfills and waterways, reduces the need for new raw material and creates work for collectors and recyclers.</p></div>
+    <div class="card"><h3>Our purpose</h3><p>EcoCollect makes separate plastic collection easy: households request a pickup, collectors respond and an admin watches the whole process.</p></div>
+    <div class="card"><h3>Who is connected</h3><p>Customers hand over sorted plastic, collectors pick it up and weigh it, and recycling centers (not integrated in this demo) would receive it for processing.</p></div>
+  </div>
+</section>
+
+<!-- ===== HOW ===== -->
+<section class="page" data-page="how">
+  <h1>How It Works</h1><div class="grid" id="howSteps"></div>
+  <p style="margin-top:20px"><a class="btn" href="#customer">Book a Pickup</a></p>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="page" data-page="contact">
+  <h1>Contact</h1>
+  <div class="two">
+    <form class="card" id="contactForm" novalidate>
+      <label for="cName">Name</label><input id="cName" autocomplete="name">
+      <label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email">
+      <label for="cMsg">Message</label><textarea id="cMsg" rows="4"></textarea>
+      <p style="margin-top:14px"><button class="btn" type="submit">Send message</button></p>
+      <div class="msg" id="contactMsg"></div>
+    </form>
+    <div class="card"><h3>Demo contact details</h3><p><span class="demo">Placeholder</span></p><p>Email: hello@ecocollect.example<br>Phone: 000-000-0000<br>Office: Demo Campus, Sample City</p><p>Messages are not sent anywhere in this demo.</p></div>
+  </div>
+</section>
+
+<!-- ===== LOGIN ===== -->
+<section class="page" data-page="login">
+  <h1>Login or register</h1>
+  <form class="card" id="loginForm" style="max-width:480px" novalidate>
+    <div id="cfgWarn" class="msg"></div>
+    <label for="role">Login type</label>
+    <select id="role"><option value="customer">Customer (household)</option><option value="collector">Collector</option><option value="admin">Admin</option></select>
+    <div id="modeBox"><label for="mode">I want to</label>
+      <select id="mode"><option value="login">Log in</option><option value="register">Create a customer account</option></select></div>
+    <div id="regFields" style="display:none">
+      <label for="lName">Full name</label><input id="lName" autocomplete="name">
+      <label for="lPhone">Phone (10 digits)</label><input id="lPhone" inputmode="numeric" autocomplete="tel">
+    </div>
+    <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email">
+    <label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+    <label style="font-weight:400"><input id="showPass" type="checkbox" style="width:auto"> Show password</label>
+    <p style="margin-top:14px"><button class="btn" type="submit">Continue</button> <button class="btn alt sm" id="forgotBtn" type="button">Forgot password?</button></p>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</section>
+
+<!-- ===== RESET PASSWORD (opened from the email link) ===== -->
+<section class="page" data-page="reset">
+  <h1>Choose a new password</h1>
+  <form class="card" id="resetForm" style="max-width:480px" novalidate>
+    <label for="newPass">New password</label><input id="newPass" type="password" autocomplete="new-password">
+    <p style="margin-top:14px"><button class="btn" type="submit">Save new password</button></p>
+    <div class="msg" id="resetMsg"></div>
+  </form>
+</section>
+
+<!-- ===== CUSTOMER ===== -->
+<section class="page" data-page="customer">
+  <h1>Customer dashboard</h1>
+  <div class="two">
+    <div class="card"><h3>My profile</h3><div id="profile"></div></div>
+    <form class="card" id="pickupForm" novalidate>
+      <h3>Book a plastic pickup</h3>
+      <label for="pName">Customer name</label><input id="pName">
+      <label for="pPhone">Phone number</label><input id="pPhone" inputmode="numeric">
+      <label for="pAddr">Pickup address</label><input id="pAddr">
+      <label for="pType">Plastic type</label>
+      <select id="pType"><option value="">Choose a type</option><option>PET bottles</option><option>HDPE containers</option><option>Plastic packaging</option><option>Mixed recyclable plastic</option></select>
+      <label for="pQty">Estimated quantity (kg)</label><input id="pQty" type="number" min="0.1" step="0.1">
+      <label for="pDate">Preferred pickup date</label><input id="pDate" type="date">
+      <p style="margin-top:14px"><button class="btn" type="submit">Submit request</button></p>
+      <div class="msg" id="pickupMsg"></div>
+    </form>
+  </div>
+  <h2 style="margin-top:30px">My pickup history</h2>
+  <div class="card tw" id="history"></div>
+</section>
+
+<!-- ===== COLLECTOR ===== -->
+<section class="page" data-page="collector">
+  <h1>Collector dashboard</h1>
+  <p><span class="demo">Sample rates</span> <span id="rateInfo"></span></p>
+  <h2>Available requests</h2><div class="card tw" id="available"></div>
+  <h2 style="margin-top:30px">My accepted pickups</h2><div class="card tw" id="accepted"></div>
+  <h2 style="margin-top:30px">Completed pickups</h2><div class="card tw" id="completed"></div>
+</section>
+
+<!-- ===== ADMIN ===== -->
+<section class="page" data-page="admin">
+  <h1>Admin dashboard</h1>
+  <div class="grid" id="adminStats"></div>
+  <h2 style="margin-top:30px">All pickup requests</h2><div class="card tw" id="adminTable"></div>
+  <h2 style="margin-top:30px">Registered users</h2><div class="card tw" id="adminUsers"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">EcoCollect is a college demo project. Rewards and the home-page statistics are samples; there are no real payments or GPS. <button class="btn alt sm" id="logoutBtn" type="button">Log out</button></div></footer>
+<div id="toast" role="status"></div>
+<script src="js/vendor/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

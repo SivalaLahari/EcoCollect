@@ -1,0 +1,8 @@
+# Keep secrets out of GitHub
+.env
+.env.*
+config.local.js
+*.key
+node_modules/
+.DS_Store
+Thumbs.db
